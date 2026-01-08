@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picnote — Личный кабинет</title>
+    <link rel="stylesheet" href="../style/style1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dash-body">
+
+    <header class="dash-header">
+        <div class="dash-header-left">
+            <div class="logo">Picnote</div>
+            <nav class="dash-main-nav">
+                <button class="nav-item active">📖 Основной ▾</button>
+                <button class="nav-item">🗄️ Архив</button>
+            </nav>
+        </div>
+
+        <div class="dash-header-right">
+            <div class="search-container">
+                <input type="text" placeholder="Поиск...">
+                <span class="search-kbd">🔍</span>
+            </div>
+            <button class="help-btn">?</button>
+            <div class="user-pill">
+                <span class="user-name">ромчик</span>
+                <div class="user-avatar">🐱</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dash-layout">
+        
+        <aside class="dash-sidebar">
+            <div class="sidebar-top">
+                <h3>Записи</h3>
+                <button class="icon-btn">🔍</button>
+            </div>
+
+            <div class="calendar-widget">
+                <div class="cal-header">
+                    <span class="cal-month">Январь 2026 ▾</span>
+                    <div class="cal-arrows">
+                        <button>‹</button>
+                        <button class="dot">•</button>
+                        <button>›</button>
+                    </div>
+                </div>
+                <div class="cal-grid">
+                    <div class="day-name">Пн</div><div class="day-name">Вт</div><div class="day-name">Ср</div>
+                    <div class="day-name">Чт</div><div class="day-name">Пт</div><div class="day-name">Сб</div><div class="day-name">Вс</div>
+                    
+                    <div class="day prev-m">29</div><div class="day prev-m">30</div><div class="day prev-m">31</div>
+                    <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div>
+                    <div class="day">5</div><div class="day">6</div><div class="day current">7</div><div class="day">8</div>
+                    </div>
+                <div class="sidebar-footer">
+                    <span class="date-label">07 января</span>
+                    <button class="add-small-btn">+ Добавить запись</button>
+                </div>
+                <p class="no-entries">В этот день нет записей</p>
+            </div>
+        </aside>
+
+        <main class="dash-main-content">
+            <div class="empty-state">
+                <div class="date-tag">07 января</div>
+                <div class="content-placeholder">
+                    <p>Здесь пока ничего нет</p>
+                    <button class="btn-cta-dash">Добавить новую запись</button>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>
