@@ -1,0 +1,261 @@
+/* --- Настройки переменных и сброс --- */
+:root {
+    --primary: #1a8a7a;       /* Изумрудный цвет */
+    --bg-light: #fff;
+    --input-fill: #fff1e6;    /* Персиковый фон инпутов */
+    --text-main: #2d2d2d;
+    --text-muted: #6b6b6b;
+    --border-color: #ffdab9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    background: var(--bg-light);
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+/* --- Контейнеры --- */
+
+/* Контейнер для основного контента (ограничен по ширине) */
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Контейнер для шапки (на всю ширину) */
+.container-fluid {
+    width: 100%;
+    padding: 0 120px; /* Отступы от краев экрана */
+}
+
+/* --- Хедер (Меню) --- */
+.header {
+    padding: 24px 0;
+    position: absolute; /* Меню поверх фона, не влияет на поток */
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between; /* Лого слева, меню справа */
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.navigation {
+    display: flex;
+    gap: 40px; /* Расстояние между ссылками */
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.navigation a:hover {
+    color: var(--primary);
+}
+
+/* --- Hero Секция (Главный экран) --- */
+.hero {
+    /* padding-top: 180px опускает весь контент ниже */
+    padding: 300px 0 100px 0;
+    min-height: 100vh; /* Секция минимум во весь экран */
+}
+
+.hero-flex {
+    display: flex;
+    align-items: center; /* Вертикальное выравнивание по центру */
+    gap: 60px;
+}
+
+/* Левая колонка с текстом */
+.hero-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--text-main);
+}
+
+.hero-descr {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 480px;
+    line-height: 1.6;
+}
+
+.btn-cta {
+    background: var(--primary);
+    color: white;
+    padding: 18px 40px;
+    border: none;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(26, 138, 122, 0.2);
+    transition: background 0.2s;
+}
+
+.btn-cta:hover {
+    background: #146e62;
+}
+
+/* --- Правая колонка с картинкой и формой --- */
+.hero-image-wrapper {
+    flex: 1.2;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.image-box {
+    position: relative; /* "Якорь" для абсолютного позиционирования формы */
+    width: 100%;
+    max-width: 800px;
+}
+
+.main-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Окно регистрации --- */
+.login-card {
+    position: absolute;
+    top: 50%;
+    left: 55%; /* Сдвигаем на правую страницу нарисованной книги */
+    transform: translate(-50%, -45%); /* Центрируем */
+    
+    background: white;
+    
+    width: 380px;
+    padding: 45px 35px;
+    
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.login-form {
+    width: 100%;
+}
+
+.input-field {
+    margin-bottom: 20px;
+}
+
+.input-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+/* Обертка для инпута и иконок */
+.input-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Стили для самого поля ввода */
+.input-control input {
+    width: 100%;
+    /* Отступ слева 48px, чтобы текст не наезжал на картинку */
+    padding: 14px 14px 14px 48px; 
+    border: 1.5px solid var(--border-color);
+    background: var(--input-fill);
+    border-radius: 14px;
+    outline: none;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.input-control input:focus {
+    border-color: var(--primary);
+}
+
+/* Общие стили для картинок-иконок */
+.input-icon {
+    position: absolute;
+    width: 22px; /* Размер иконки */
+    height: auto;
+    z-index: 2;
+    object-fit: contain;
+}
+
+/* Позиция левой иконки (ключ или email) */
+.left-icon {
+    left: 15px;
+    pointer-events: none; /* Пропускает клики сквозь картинку */
+}
+
+/* Позиция правой иконки (глаз) */
+.right-icon {
+    right: 15px;
+    cursor: pointer;
+}
+
+/* Кнопка войти */
+.btn-submit {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #146e62;
+}
+
+.forgot-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: white; /* Белый цвет, если фон книги темный. Если светлый - измените на #666 */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
